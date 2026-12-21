@@ -14,6 +14,17 @@ interface HeaderProps {
   brandName: string;
 }
 
+const SKIPPED_PREFIXES = new Set(["md", "mr", "ms", "mrs", "dr", "engr"]);
+
+function resolveWordmark(brandName: string): string {
+  const parts = brandName.trim().split(/\s+/).filter(Boolean);
+  const meaningful = parts.find((part) => {
+    const clean = part.toLowerCase().replace(/\./g, "");
+    return !SKIPPED_PREFIXES.has(clean);
+  });
+  return (meaningful ?? parts[0] ?? "TANVIR").toUpperCase();
+}
+
 export function Header({ brandName }: HeaderProps) {
   const pathname = usePathname();
   const [openPath, setOpenPath] = useState<string | null>(null);
@@ -28,14 +39,14 @@ export function Header({ brandName }: HeaderProps) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [mobileOpen]);
 
-  const wordmark = brandName.split(" ")[0]?.toUpperCase() ?? "TANVIR";
+  const wordmark = resolveWordmark(brandName);
 
   function openCommandPalette() {
     window.dispatchEvent(new Event(COMMAND_PALETTE_EVENT));
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border-subtle bg-bg-primary/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-border-subtle bg-bg-primary/90 backdrop-blur-md">
       <EditorialContainer className="flex h-16 items-center justify-between gap-4">
         <Link
           href="/"
