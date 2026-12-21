@@ -2,10 +2,7 @@
 
 import { Search, X } from "lucide-react";
 import { useMemo, useState } from "react";
-import {
-  ProjectCard,
-  type ProjectCardVariant,
-} from "@/components/projects/project-card-variants";
+import { ProjectCard } from "@/components/projects/project-card-variants";
 import { Button } from "@/components/ui/button";
 import type { ProjectCategory, ProjectWithRelations, Technology } from "@/types/domain";
 import { cn } from "@/lib/utils";
@@ -19,13 +16,6 @@ interface AsymmetricProjectGridProps {
 type SortOption = "featured" | "newest" | "title";
 
 const PAGE_SIZE = 6;
-
-function resolveCardVariant(index: number, isFeatured: boolean): ProjectCardVariant {
-  if (index === 0 && isFeatured) return "featured-wide";
-  const slot = index % 4;
-  if (slot === 1 || slot === 0) return "editorial-split";
-  return "compact-mono";
-}
 
 export function AsymmetricProjectGrid({
   projects,
@@ -170,7 +160,7 @@ export function AsymmetricProjectGrid({
               className={cn(
                 "border px-3 py-1 font-mono text-[11px] uppercase tracking-wider transition-colors",
                 selectedCategory === "all"
-                  ? "border-accent-lime bg-accent-lime text-bg-primary font-semibold"
+                  ? "border-accent-lime bg-accent-lime font-semibold text-bg-primary"
                   : "border-border-subtle bg-bg-primary text-text-secondary hover:border-text-secondary"
               )}
             >
@@ -188,7 +178,7 @@ export function AsymmetricProjectGrid({
                 className={cn(
                   "border px-3 py-1 font-mono text-[11px] uppercase tracking-wider transition-colors",
                   selectedCategory === cat.slug
-                    ? "border-accent-lime bg-accent-lime text-bg-primary font-semibold"
+                    ? "border-accent-lime bg-accent-lime font-semibold text-bg-primary"
                     : "border-border-subtle bg-bg-primary text-text-secondary hover:border-text-secondary"
                 )}
               >
@@ -215,7 +205,7 @@ export function AsymmetricProjectGrid({
         </div>
       </div>
 
-      {/* Results Grid */}
+      {/* Alternating Project Cards */}
       {visibleProjects.length === 0 ? (
         <div className="border border-border-subtle bg-bg-secondary p-12 text-center">
           <p className="font-mono text-xs uppercase tracking-widest text-accent-lime">
@@ -228,12 +218,7 @@ export function AsymmetricProjectGrid({
       ) : (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {visibleProjects.map((project, index) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              index={index}
-              variant={resolveCardVariant(index, project.is_featured)}
-            />
+            <ProjectCard key={project.id} project={project} index={index} />
           ))}
         </div>
       )}

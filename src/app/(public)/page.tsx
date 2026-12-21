@@ -210,7 +210,7 @@ export default async function HomePage() {
         </div>
       </EditorialContainer>
 
-      {/* 2. Selected Projects */}
+      {/* 2. Selected Projects (Alternating Left / Right Full-Width Cards) */}
       {sections.show_selected_projects ? (
         <EditorialContainer as="section" className="pb-20">
           <Reveal>
@@ -229,18 +229,7 @@ export default async function HomePage() {
           ) : (
             <Reveal delay={0.08} className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
               {featuredProjects.map((project, index) => (
-                <ProjectCard
-                  key={project.id}
-                  project={project}
-                  index={index}
-                  variant={
-                    index === 0
-                      ? "featured-wide"
-                      : index % 2 === 1
-                        ? "editorial-split"
-                        : "compact-mono"
-                  }
-                />
+                <ProjectCard key={project.id} project={project} index={index} />
               ))}
             </Reveal>
           )}
@@ -345,7 +334,10 @@ export default async function HomePage() {
             ) : null}
 
             {sections.show_education_preview ? (
-              <Reveal delay={0.12} className="flex flex-col justify-between space-y-4 lg:col-span-5">
+              <Reveal
+                delay={0.12}
+                className="flex flex-col justify-between space-y-4 lg:col-span-5"
+              >
                 {education.map((ed) => (
                   <article
                     key={ed.id}
